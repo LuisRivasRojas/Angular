@@ -1,0 +1,127 @@
+.notification-banner {
+  background: var(--background-card);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--info-color);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  &.unread {
+    background: linear-gradient(135deg, var(--background-card) 0%, rgba(33, 150, 243, 0.05) 100%);
+  }
+
+  &.notification-success {
+    border-left-color: var(--success-color);
+    
+    .notification-icon .icon {
+      color: var(--success-color);
+    }
+  }
+
+  &.notification-warning {
+    border-left-color: var(--warning-color);
+    
+    .notification-icon .icon {
+      color: var(--warning-color);
+    }
+  }
+
+  &.notification-error {
+    border-left-color: var(--error-color);
+    
+    .notification-icon .icon {
+      color: var(--error-color);
+    }
+  }
+
+  &.notification-info {
+    border-left-color: var(--info-color);
+    
+    .notification-icon .icon {
+      color: var(--info-color);
+    }
+  }
+}
+
+.notification-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+}
+
+.notification-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-light);
+  border-radius: 50%;
+}
+
+.icon {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+.notification-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-message {
+  margin: 0 0 var(--spacing-xs) 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.notification-time {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+}
+
+.notification-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+}
+
+/* Animation for auto-dismiss */
+.notification-banner.auto-dismiss {
+  animation: slideOut 0.5s ease-in-out forwards;
+}
+
+@keyframes slideOut {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .notification-content {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .notification-actions {
+    align-self: flex-end;
+  }
+}
